@@ -1,5 +1,7 @@
 <div class="flex flex-col gap-6">
-    <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
+    <h1 class="text-2xl font-bold text-center">
+        {{ __('Register') }}
+    </h1>
 
     <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
@@ -16,10 +18,21 @@
             :placeholder="__('Full name')"
         />
 
+        <!-- Username -->
+        <flux:input
+            wire:model="username"
+            :label="__('Username')"
+            type="text"
+            required
+            autofocus
+            autocomplete="username"
+            :placeholder="__('@Username')"
+        />
+
         <!-- Email Address -->
         <flux:input
             wire:model="email"
-            :label="__('Email address')"
+            :label="__('Email address or Phone number')"
             type="email"
             required
             autocomplete="email"
