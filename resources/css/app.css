@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 @import '../../vendor/livewire/flux/dist/flux.css';
-
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
@@ -35,6 +34,19 @@
         --color-accent-foreground: var(--color-neutral-800);
     }
 }
+
+.bg-color{
+    background-color: #0075ff;
+}
+
+.text-color{
+    color: #0075ff;
+}
+
+.bg-color:hover {
+    background-color: #009cff;
+}
+
 
 @layer base {
 
