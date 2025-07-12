@@ -1,6 +1,10 @@
 <?php
 
 use App\Livewire\Home;
+use App\Livewire\Partials\Setting\ChangeLanguage;
+use App\Livewire\Partials\Setting\ReaderSetting;
+use App\Livewire\Partials\Setting\SettingPrivacy;
+use App\Livewire\Partials\UserProfile\Reader;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
@@ -20,6 +24,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/profile', Profile::class)->name('settings.profile');
     Route::get('settings/password', Password::class)->name('settings.password');
     Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
+});
+
+Route::group([], function () {
+    Route::get('/reader_profile', Reader::class)->name('reader');
+});
+
+Route::group([], function () {
+    Route::get('/change_language', ChangeLanguage::class)->name('change_language');
+    Route::get('/reader_setting', ReaderSetting::class)->name('reader_setting');
+    Route::get('/setting_privacy', SettingPrivacy::class)->name('setting_privacy');
 });
 
 require __DIR__ . '/auth.php';
