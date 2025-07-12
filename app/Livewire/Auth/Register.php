@@ -3,10 +3,10 @@
 namespace App\Livewire\Auth;
 
 use App\Models\User;
+use App\Enums\UserRole;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -14,30 +14,74 @@ use Livewire\Component;
 class Register extends Component
 {
     public string $name = '';
-
-    public string $email = '';
-
+    public string $username = '';
+    public string $gender = '';
+    public string $contact = ''; // accepts email or phone
     public string $password = '';
-
     public string $password_confirmation = '';
+    public string $dob_day = '';
+    public string $dob_month = '';
+    public string $dob_year = '';
+    public bool $terms = false;
 
-    /**
-     * Handle an incoming registration request.
-     */
     public function register(): void
     {
-        $validated = $this->validate([
+        $this->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+            'username' => ['required', 'string', 'max:255'],
+            'contact' => ['required', 'string', 'max:255', 'unique:users,email', 'unique:users,phone_number'],
+            'password' => ['required', 'string', 'confirmed'],
+            'dob_day' => ['required'],
+            'dob_month' => ['required'],
+            'dob_year' => ['required'],
+            'gender' => ['required'],
         ]);
 
-        $validated['password'] = Hash::make($validated['password']);
+        $isEmail = filter_var($this->contact, FILTER_VALIDATE_EMAIL);
+        $isPhone = preg_match('/^\+?[0-9]{8,15}$/', $this->contact);
 
-        event(new Registered(($user = User::create($validated))));
+        if (!$isEmail && !$isPhone) {
+            $this->addError('contact', 'The contact must be a valid email or phone number.');
+            return;
+        }
 
+        $monthIndex = array_search($this->dob_month, [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December'
+        ]) + 1;
+
+        $dateString = $this->dob_year . '-' . str_pad($monthIndex, 2, '0', STR_PAD_LEFT) . '-' . str_pad($this->dob_day, 2, '0', STR_PAD_LEFT);
+
+        $user = User::create([
+            'name' => $this->name,
+            'username' => $this->username,
+            'email' => $isEmail ? $this->contact : null,
+            'phone_number' => $isPhone ? $this->contact : null,
+            'password' => Hash::make($this->password),
+            'gender' => $this->gender,
+            'date_of_birth' => $dateString,
+            'user_role' => UserRole::READER->value,
+        ]);
+
+
+        event(new Registered($user));
         Auth::login($user);
+        $this->dispatch('toast', [
+            'type' => 'success',
+            'message' => 'Registration successful!',
+        ]);
 
-        $this->redirect(route('dashboard', absolute: false), navigate: true);
+
+        $this->redirect(route('home'), navigate: true);
     }
 }

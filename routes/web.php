@@ -7,11 +7,9 @@ use App\Livewire\Settings\Profile;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', Home::class)->name('home');
-
-Route::view('dashboard', 'dashboard')
+Route::get('/', Home::class)
     ->middleware(['auth', 'verified'])
-    ->name('dashboard');
+    ->name('home');
 
 Route::middleware(['auth'])->group(function () {
 

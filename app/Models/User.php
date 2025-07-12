@@ -14,6 +14,20 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
     use HasRoles;
+    const NAME = 'name';
+    const EMAIL = 'email';
+    const PASSWORD = 'password';
+    const USER_ROLE = 'user_role';
+    const USER_PROFILE = 'user_profile';
+    const USER_COVER = 'user_cover';
+    const FULL_NAME = 'full_name';
+    const PHONE_NUMBER = 'phone_number';
+    const BIO = 'bio';
+    const GENDER = 'gender';
+    const DATE_OF_BIRTH = 'date_of_birth';
+    const USER_NAME = 'username';
+
+
 
     /**
      * The attributes that are mass assignable.
@@ -21,9 +35,18 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        self::NAME,
+        self::EMAIL,
+        self::PASSWORD,
+        self::USER_ROLE,
+        self::USER_PROFILE,
+        self::USER_COVER,
+        self::FULL_NAME,
+        self::PHONE_NUMBER,
+        self::BIO,
+        self::USER_NAME,
+        self::DATE_OF_BIRTH,
+        self::GENDER,
     ];
 
     /**
@@ -57,7 +80,7 @@ class User extends Authenticatable
         return Str::of($this->name)
             ->explode(' ')
             ->take(2)
-            ->map(fn ($word) => Str::substr($word, 0, 1))
+            ->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
 }
