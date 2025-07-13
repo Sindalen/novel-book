@@ -3,35 +3,21 @@
             <div class="space-y-4">
                 @foreach ($menus as $menu)
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2 text-sm text-black dark:text-white">
-                            <x-dynamic-component :component="$menu['icon']" class="w-5 h-5" />
-                            <span>{{ $menu['label'] }}</span>
-                        </div>
+    <div class="flex items-center gap-2 text-sm text-black dark:text-white">
+        <x-dynamic-component :component="$menu['icon']" class="w-5 h-5" />
+        <span>{{ $menu['label'] }}</span>
+    </div>
 
-                        @if ($menu['label'] === 'Dark Mode')
-                            <div x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" 
-                                 x-init="
-                                     // Initialize dark mode on page load
-                                     $nextTick(() => {
-                                         document.documentElement.classList.toggle('dark', darkMode);
-                                     });
-                                     
-                                     // Watch for changes
-                                     $watch('darkMode', value => {
-                                         document.documentElement.classList.toggle('dark', value);
-                                         localStorage.setItem('darkMode', value);
-                                     })
-                                 ">
-                                <label class="inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" class="sr-only" x-model="darkMode">
-                                    <div class="w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-black relative">
-                                        <div class="w-5 h-5 bg-white rounded-full shadow absolute top-0 left-0 transition-transform duration-300"
-                                             :class="{'translate-x-full': darkMode}"></div>
-                                    </div>
-                                </label>
-                            </div>
-                        @endif
-                    </div>
+    @if ($menu['label'] === 'Dark Mode')
+        <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only" x-model="darkMode">
+            <div class="w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-black relative">
+                <div class="w-5 h-5 bg-white rounded-full shadow absolute top-0 left-0 transition-transform duration-300"
+                     :class="{'translate-x-full': darkMode}"></div>
+            </div>
+        </label>
+    @endif
+</div>
                 @endforeach
             </div>
         @elseif ($type === 'privacy')
