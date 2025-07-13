@@ -1,6 +1,6 @@
 <main class=" min-h-screen ">
     <div x-data="{ showSettings: false }" class="space-y-6">
-        <div class="flex max-w-7xl mx-auto px-4 py-2 my-8 justify-end relative">
+        <div class="flex max-w-5xl mx-auto px-4 py-2 my-8 justify-end relative">
             {{-- Header --}}
             <div class="flex items-center justify-end px-4 space-x-4">
                 <img src="{{ asset('image/icom_profile/write.png') }}" alt="" class="w-6 h-6 inline-block text-white dark:text-white">
@@ -19,9 +19,9 @@
                 
                 <!-- Modal Container -->
                 <div class="absolute inset-0 flex justify-center">
-                    <div class="relative w-full max-w-[59rem] mx-auto px-4">
+                    <div class="relative w-full max-w-[60rem] mx-auto">
                         <div class="flex justify-end">
-                            <div class="bg-white dark:bg-gray-800 relative max-w-xs w-full md:h-[18rem] h-[15rem] mt-[72px] md:mt-[140px] p-4 md:p-7 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
+                            <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full md:h-[17rem] h-[15rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
                                 
                                 <!-- Close Button (X icon) - Top Right Corner -->
                                 <button @click="showSettings = false" 
@@ -33,11 +33,11 @@
 
                                 <!-- Settings Content -->
                                 <div class="w-full">
-                                    <div class="flex justify-between items-center mb-3 md:mb-6">
+                                    <div class="flex justify-between items-center mb-3 ">
                                         <h2 class="text-xl ms:text-2xl font-bold text-gray-800 dark:text-white">Settings</h2>
                                     </div>
                                     
-                                    <div class="space-y-4">
+                                    <div class="space-y-3">
                                         @livewire('components.list-menu', ['type' => 'setting'], key('setting-menu'))
                                     </div>
                                 </div>
@@ -48,7 +48,7 @@
             </div>
             <!-- Profile Card -->
             <div class="px-5">
-                <div class="bg-[#D9D9D9] dark:bg-neutral-800 p-4 rounded-xl">
+                <div class="bg-light-box dark:bg-dark-box p-4 rounded-xl">
                     <div class="flex justify-between items-center mb-3">
                         <div class="flex items-center space-x-3 text-white ">
                             <div class="w-14 h-14 flex items-center justify-center text-sm">
@@ -59,7 +59,7 @@
                                 <div class="text-sm text-gray-700 dark:text-white">@Username</div>
                             </div>
                         </div>
-                        <div class="bg-white text-black font-semibold px-4 py-1 rounded-full flex items-center space-x-1 text-[16px] shadow">
+                        <div class="bg-white dark:bg-dark-dark_box text-black dark:text-white font-semibold px-4 py-1.5 rounded-full flex items-center space-x-1 text-[16px] shadow">
                             <x-heroicon-s-calendar-date-range class="w-6 h-6" />
                             <span >2 Day</span>
                         </div>
@@ -67,8 +67,8 @@
 
                     <!-- Progress Bar -->
                     <div class="flex flex-row items-center mb-4 justify-between space-x-4">
-                        <h1 class="bg-black dark:bg-white text-white dark:text-black px-5 py-1 flex flex-row rounded-xl font-semibold w-[7rem] text-center justify-center">Lv 01</h1>
-                        <div class="w-[85%] h-1.5 bg-white rounded-full"></div>
+                        <h1 class="bg-black dark:bg-dark-dark_box text-white dark:text-white px-5 py-1 flex flex-row rounded-xl font-semibold w-[7rem] text-center justify-center">Lv 01</h1>
+                        <div class="w-[85%] h-1.5 bg-white dark:bg-dark-dark_box rounded-full"></div>
                     </div>
 
                     <!-- Currency -->
@@ -99,10 +99,10 @@
 
             <!-- Buttons -->
             <div class="px-4 space-y-5">
-                <button class="w-full bg-black text-white h-[7.5rem] text-center text-xl md:text-2xl rounded-lg font-bold">Premium Reader</button>
+                <button class="w-full bg-black dark:bg-dark-dark_box text-white h-[7.5rem] text-center text-xl md:text-2xl rounded-lg font-bold">Premium Reader</button>
                 <div class="grid grid-cols-2 gap-4">
-                    <button class="bg-black text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Library</button>
-                    <button class="bg-black text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Task Center</button>
+                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Library</button>
+                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Task Center</button>
                 </div>
             </div>
 

@@ -17,6 +17,22 @@
     <script>
         tailwind.config = {
             darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            primary: '#1C1C1D',
+                            box: '#252728',
+                            dark_box: '#3B3D3E'
+                        },
+                        light: {
+                            primary: '#FFFFFF',
+                            box: '#CFCFCF',
+                            light_box: '#E2E5E9'
+                        }
+                    }
+                }
+            }
         }
     </script>
 
@@ -31,7 +47,7 @@
     @livewireStyles
 </head>
 
-<body class="flex-col mx-auto items-center justify-center max-w-5xl bg-white text-black dark:bg-neutral-900 dark:text-white">
+<body class="flex-col mx-auto items-center justify-center max-w-5xl bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
     <div class="bg-background flex flex-col items-center">
         <div class="flex w-full flex-col gap-2">
             {{ $slot }}
@@ -40,3 +56,18 @@
     @livewire('partials.footer')
 </body>
 </html>
+
+<style>
+    .bg-light {
+        background-color: white; /* Light mode background */
+    }
+    .bg-dark {
+        background-color: #1C1C1D; /* Dark mode background */
+    }
+    .box-dark {
+        background-color: #252728; 
+    }
+    .box-light_dark {
+        background-color: #3B3D3E;
+    }
+</style>

@@ -24,20 +24,20 @@ class ListMenu extends Component
     ];
 
     public array $menus_setting = [
-        ['icon' => 'heroicon-s-cog-8-tooth', 'label' => 'Setting and Privacy'],
-        ['icon' => 'heroicon-o-language', 'label' => 'Change Language'],
-        ['icon' => 'heroicon-o-moon', 'label' => 'Dark Mode'],
-        ['icon' => 'heroicon-o-phone-arrow-down-left', 'label' => 'Support'],
-        ['icon' => 'heroicon-o-arrow-right-on-rectangle', 'label' => 'Logout'],
+        ['icon' => 'heroicon-s-cog-8-tooth', 'label' => 'Setting and Privacy', 'route' => '/setting_privacy' ],
+        ['icon' => 'heroicon-o-language', 'label' => 'Change Language', 'route' => '/change_language'],
+        ['icon' => 'heroicon-o-moon', 'label' => 'Dark Mode', 'route' => '#'],
+        ['icon' => 'heroicon-o-phone-arrow-down-left', 'label' => 'Support', 'route' => '#'],
+        ['icon' => 'heroicon-o-arrow-right-on-rectangle', 'label' => 'Logout', 'route' => '/login'],
     ];
 
     public array $privacyMenus = [
-        ['icon' => 'heroicon-o-user-circle', 'label' => 'Personal details'],
-        ['icon' => 'heroicon-o-lock-closed', 'label' => 'Password and Security'],
-        ['icon' => 'heroicon-o-hand-raised', 'label' => 'Blocking'],
-        ['icon' => 'image/icom_profile/18plus.jpg', 'label' => 'Enable 18+ story', 'field' => 'eighteenPlus'],
-        ['icon' => 'heroicon-o-heart', 'label' => 'Disable Reaction Count story', 'field' => 'disableReaction'],
-        ['icon' => 'heroicon-o-lock-closed', 'label' => 'Lock Profile', 'field' => 'lockProfile'],
+        ['icon' => 'heroicon-o-user-circle', 'label' => 'Personal details', 'route' => '/personal_details'],
+        ['icon' => 'heroicon-o-lock-closed', 'label' => 'Password and Security', 'route' => '/personal_details'],
+        ['icon' => 'heroicon-o-hand-raised', 'label' => 'Blocking', 'route' => '/personal_details'],
+        ['icon' => 'image/icom_profile/18plus.jpg', 'label' => 'Enable 18+ story', 'field' => 'eighteenPlus', 'route' => '/personal_details'],
+        ['icon' => 'heroicon-o-heart', 'label' => 'Disable Reaction Count story', 'field' => 'disableReaction', 'route' => '/personal_details'],
+        ['icon' => 'heroicon-o-lock-closed', 'label' => 'Lock Profile', 'field' => 'lockProfile', 'route' => '/personal_details'],
     ];
 
     public function toggle($field)
