@@ -42,6 +42,9 @@
             const darkMode = localStorage.getItem('darkMode') === 'true';
             document.documentElement.classList.toggle('dark', darkMode);
         });
+        window.addEventListener('go-back', event => {
+            window.history.back();
+        });
     </script>
 
     @livewireStyles

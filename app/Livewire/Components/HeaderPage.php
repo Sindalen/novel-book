@@ -3,14 +3,11 @@
 namespace App\Livewire\Components;
 
 use Livewire\Component;
-use Illuminate\Support\Facades\Redirect;
 
 class HeaderPage extends Component
 {
-    public function goBack()
-    {
-        return redirect()->back();
-    }
+    public string $title;
+
 
     public function render()
     {
