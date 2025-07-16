@@ -18,7 +18,7 @@ use Livewire\Component;
 class Login extends Component
 {
     #[Validate('required|string')]
-    public string $login = ''; 
+    public string $login = '';
 
     #[Validate('required|string')]
     public string $password = '';
@@ -31,7 +31,6 @@ class Login extends Component
 
         $this->ensureIsNotRateLimited();
 
-        // Try to find user by email, phone number, or username
         $user = User::where('email', $this->login)
             ->orWhere('phone_number', $this->login)
             ->orWhere('username', $this->login)
