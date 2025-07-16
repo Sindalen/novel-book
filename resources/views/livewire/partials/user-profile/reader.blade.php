@@ -23,7 +23,7 @@
                         <div class="flex justify-end">
                             <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full md:h-[17rem] h-[15rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
                                 
-                                <!-- Close Button (X icon) - Top Right Corner -->
+                                <!-- Close Button -->
                                 <button @click="showSettings = false" 
                                         class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
