@@ -1,6 +1,6 @@
-<main class=" min-h-screen ">
-    <div x-data="{ showSettings: false }" class="space-y-6">
-        <div class="flex max-w-5xl mx-auto px-4 py-2 my-8 justify-end relative">
+<main class=" max-sm:pb-24 ">
+    <div x-data="{ showSettings: false }" class="space-y-6 px-4">
+        <div class="flex max-w-5xl mx-auto px-2 py-2 my-8 justify-end relative">
             {{-- Header --}}
             <div class="flex items-center justify-end px-4 space-x-4">
                 <img src="{{ asset('image/icom_profile/write.png') }}" alt="" class="w-6 h-6 inline-block text-white dark:text-white">
@@ -47,8 +47,8 @@
                 </div>
             </div>
             <!-- Profile Card -->
-            <div class="px-5">
-                <div class="bg-light-box dark:bg-dark-box p-4 rounded-xl">
+            <div class="">
+                <div class="bg-light-box dark:bg-dark-box p-2 md:p-4 rounded-xl">
                     <div class="flex justify-between items-center mb-3">
                         <div class="flex items-center space-x-3 text-white ">
                             <div class="w-14 h-14 flex items-center justify-center text-sm">
@@ -59,8 +59,8 @@
                                 <div class="text-sm text-gray-700 dark:text-white">@Username</div>
                             </div>
                         </div>
-                        <div class="bg-white dark:bg-dark-dark_box text-black dark:text-white font-semibold px-4 py-1.5 rounded-full flex items-center space-x-1 text-[16px] shadow">
-                            <x-heroicon-s-calendar-date-range class="w-6 h-6" />
+                        <div class="bg-white dark:bg-dark-dark_box text-black dark:text-white font-semibold md:px-4 md:py-1.5 px-3 py-1 rounded-full flex items-center space-x-1 text-[16px] shadow">
+                            <x-heroicon-s-calendar-date-range class="w-5 md:w-6 h-5 md:h-6" />
                             <span >2 Day</span>
                         </div>
                     </div>
@@ -98,8 +98,8 @@
             </div>
 
             <!-- Buttons -->
-            <div class="px-4 space-y-5">
-                <button class="w-full bg-black dark:bg-dark-dark_box text-white h-[7.5rem] text-center text-xl md:text-2xl rounded-lg font-bold">Premium Reader</button>
+            <div class="space-y-5">
+                <button class="w-full bg-black dark:bg-dark-dark_box text-white h-[7.5rem] md:h-[10rem] text-center text-xl md:text-2xl rounded-lg font-bold">Premium Reader</button>
                 <div class="grid grid-cols-2 gap-4">
                     <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Library</button>
                     <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Task Center</button>
@@ -107,14 +107,14 @@
             </div>
 
             <!-- List Menu -->
-            <div class="my-6 px-4 space-y-5 text-sm text-black dark:text-white ">
+            <div class="my-6 space-y-5 text-sm text-black dark:text-white ">
                 @livewire('components.list-menu', ['type' => 'reader'], key('reader-menu'))
             </div>
 
             <!-- Floating Button -->
-            <div class="fixed bottom-[5rem] right-4">
-                <button class="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-4 rounded-full shadow-lg">
-                    <x-heroicon-o-pencil class="w-6 h-6" />
+            <div class="relative max-sm:bottom-[-5rem] right-4 md:right-1 flex justify-end items-end">
+                <button class="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-3 md:p-4 rounded-full shadow-lg">
+                    <x-heroicon-o-pencil class="md:w-6 md:h-6 w-5 h-5" />
                 </button>
             </div>
         </div>

@@ -50,14 +50,15 @@
     @livewireStyles
 </head>
 
-<body class="flex-col mx-auto items-center justify-center max-w-5xl bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
-    <div class="bg-background flex flex-col items-center">
+<body class="flex-col pb-20 min-h-screen mx-auto items-center justify-center max-w-5xl bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
+    <div class="bg-background min-h-svh flex flex-col items-center">
         <div class="flex w-full flex-col gap-2">
             {{ $slot }}
         </div>
     </div>
     @livewire('partials.footer')
 </body>
+
 </html>
 
 <style>

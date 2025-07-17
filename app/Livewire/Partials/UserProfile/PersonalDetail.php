@@ -20,7 +20,7 @@ class PersonalDetail extends Component
         $this->view = 'name';
     }
 
-    public function showEmailDetails()
+    public function showBirthDetails()
     {
         $this->view = 'birthday';
     }
