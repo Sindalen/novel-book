@@ -70,16 +70,13 @@ class Register extends Component
             'password' => Hash::make($this->password),
             'gender' => $this->gender,
             'date_of_birth' => $dateString,
-            'user_role' => UserRole::READER->value,
+            'user_role' => UserRole::READER['id'],
         ]);
 
 
         event(new Registered($user));
         Auth::login($user);
-        $this->dispatch('toast', [
-            'type' => 'success',
-            'message' => 'Registration successful!',
-        ]);
+        $this->dispatch('toastr:success', message: 'Registration successful! Welcome!');
 
 
         $this->redirect(route('home'), navigate: true);

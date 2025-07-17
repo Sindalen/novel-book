@@ -4,7 +4,16 @@ namespace App\Enums;
 
 enum UserRole: int
 {
-  case ADMIN = 1;
-  case READER = 2;
-  case AUTHOR = 3;
+  const ADMIN = [
+    'id' => 1,
+    'name' => 'Admin',
+  ];
+  const READER = [
+    'id' => 2,
+    'name' => 'Reader',
+  ];
+  const AUTHOR = [
+    'id' => 3,
+    'name' => 'Author',
+  ];
 }
