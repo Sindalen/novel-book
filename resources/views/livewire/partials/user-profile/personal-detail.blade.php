@@ -1,4 +1,4 @@
-<div class="justify-center flex-col p-4 space-y-4 flex w-full md:w-[45rem] md:mx-auto">
+<div class="flex-col p-4 space-y-4 flex w-full md:w-[45rem] md:mx-auto min-h-screen">
     {{-- Main View --}}
     @if ($view === 'main')
         @livewire('components.header-page', ['title' => 'Personal details'], key('header-main'))

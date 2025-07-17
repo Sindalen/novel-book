@@ -4,6 +4,7 @@ use App\Livewire\Home;
 use App\Livewire\Partials\Setting\ChangeLanguage;
 use App\Livewire\Partials\Setting\ReaderSetting;
 use App\Livewire\Partials\Setting\SettingPrivacy;
+use App\Livewire\Partials\UserProfile\PasswordSecurity;
 use App\Livewire\Partials\UserProfile\PersonalDetail;
 use App\Livewire\Partials\UserProfile\Reader;
 use App\Livewire\Settings\Appearance;
@@ -28,6 +29,7 @@ Route::middleware(['auth'])->group(function () {
 Route::group([], function () {
     Route::get('/reader_profile', Reader::class)->name('reader');
     Route::get('/personal_detail', PersonalDetail::class)->name('personal_detail');
+    Route::get('/password_security', PasswordSecurity::class)->name('password-security');
 });
 
 Route::group([], function () {

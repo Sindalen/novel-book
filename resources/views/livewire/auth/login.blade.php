@@ -41,7 +41,7 @@
 
             @if (Route::has('password.request'))
             <a href="{{ route('password.request') }}"
-                class="inline-block text-blue-600 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                class="inline-block text-blue-600 border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
                 Forgot password?
             </a>
             @endif
@@ -58,7 +58,7 @@
     <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
         {{ __('Don\'t have an account?') }}
         <a href="{{ route('register') }}"
-            class="inline-block pl-1 text-blue-600 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+            class="inline-block pl-1 text-blue-600 border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
             {{ __('Register') }}
         </a>
     </div>

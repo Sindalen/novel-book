@@ -33,7 +33,7 @@ class ListMenu extends Component
 
     public array $privacyMenus = [
         ['icon' => 'heroicon-s-user-circle', 'label' => 'Personal details', 'route' => '/personal_detail'],
-        ['icon' => 'heroicon-s-lock-closed', 'label' => 'Password and Security', 'route' => '/personal_details'],
+        ['icon' => 'heroicon-s-lock-closed', 'label' => 'Password and Security', 'route' => '/password_security'],
         ['icon' => 'heroicon-s-hand-raised', 'label' => 'Blocking', 'route' => '/personal_details'],
         ['icon' => 'image/icom_profile/18plus.jpg', 'label' => 'Enable 18+ story', 'field' => 'eighteenPlus', 'route' => '/personal_details'],
         ['icon' => 'heroicon-s-heart', 'label' => 'Disable Reaction Count story', 'field' => 'disableReaction', 'route' => '/personal_details'],
