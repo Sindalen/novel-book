@@ -101,8 +101,8 @@
             <div class="space-y-5">
                 <button class="w-full bg-black dark:bg-dark-dark_box text-white h-[7.5rem] md:h-[10rem] text-center text-xl md:text-2xl rounded-lg font-bold">Premium Reader</button>
                 <div class="grid grid-cols-2 gap-4">
-                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Library</button>
-                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-lg md:text-xl">Task Center</button>
+                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-base md:text-lg">Library</button>
+                    <button class="bg-black dark:bg-dark-dark_box text-white py-3 rounded-lg font-semibold h-20 text-center text-base md:text-lg">Task Center</button>
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
             </div>
 
             <!-- Floating Button -->
-            <div class="relative max-sm:bottom-[-5rem] right-4 md:right-1 flex justify-end items-end">
+            <div class="relative max-sm:bottom-[-5rem] sm:bottom-7 right-4 md:right-1 flex justify-end items-end">
                 <button class="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-3 md:p-4 rounded-full shadow-lg">
                     <x-heroicon-o-pencil class="md:w-6 md:h-6 w-5 h-5" />
                 </button>

@@ -23,31 +23,31 @@
             <div class="flex items-start gap-2">
                 <input type="checkbox" wire:model="remember" id="remember"
                     class="mt-1 w-4 h-4 rounded border-zinc-300 dark:border-zinc-700" />
-                <label for="remember" class="text-sm text-zinc-700 dark:text-zinc-300">
+                <label for="remember" class="text-sm text-zinc-700 dark:text-white">
                     Remember me
                 </label>
             </div>
 
             @if (Route::has('password.request'))
                 <a href="{{ route('password.request') }}"
-                    class="inline-block text-blue-600 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                    class="inline-block text-blue-600 rounded-sm text-sm leading-normal hover:underline">
                     Forgot password?
                 </a>
             @endif
         </div>
 
         <div class="flex items-center justify-end mx-auto">
-            <flux:button variant="primary" type="submit" class="w-28 bg-black dark:bg-white">
+            <flux:button variant="primary" type="submit" class="w-28 bg-black dark:bg-dark-dark_box text-white ">
                 {{ __('Login') }}
             </flux:button>
         </div>
     </form>
 
     @if (Route::has('register'))
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-white">
             {{ __('Don\'t have an account?') }}
             <a href="{{ route('register') }}"
-                class="inline-block pl-1 text-blue-600 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                class="inline-block pl-1 text-blue-600 rounded-sm text-sm leading-normal hover:underline">
                 {{ __('Register') }}
             </a>
         </div>

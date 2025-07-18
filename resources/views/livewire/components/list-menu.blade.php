@@ -60,6 +60,7 @@
         
         @else
             @foreach ($menus as $menu)
+            <a href="{{ $menu['route'] }}" class="block">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2 text-sm">
                         <x-dynamic-component :component="$menu['icon']" class="w-5 h-5" />
@@ -75,6 +76,7 @@
                         </label>
                     @endif
                 </div>
+            </a>
             @endforeach
         @endif
     </div>
