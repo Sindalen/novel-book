@@ -15,12 +15,12 @@ class ListMenu extends Component
     public bool $lockProfile = false;
 
     public array $menus_profile = [
-        ['icon' => 'heroicon-s-wallet', 'label' => 'My Wallet'],
-        ['icon' => 'heroicon-o-chat-bubble-left-ellipsis', 'label' => 'My Comment'],
-        ['icon' => 'heroicon-o-star', 'label' => 'My Level'],
-        ['icon' => 'heroicon-o-shopping-bag', 'label' => 'Buy and Sell books'],
-        ['icon' => 'heroicon-o-question-mark-circle', 'label' => 'Feedback'],
-        ['icon' => 'heroicon-o-information-circle', 'label' => 'About Us'],
+        ['icon' => 'heroicon-s-wallet', 'label' => 'My Wallet', 'route' => '/'],
+        ['icon' => 'heroicon-o-chat-bubble-left-ellipsis', 'label' => 'My Comment', 'route' => '/'],
+        ['icon' => 'heroicon-o-star', 'label' => 'My Level', 'route' => '/'],
+        ['icon' => 'heroicon-o-shopping-bag', 'label' => 'Buy and Sell books', 'route' => 'https://t.me/AlphaCentauri2222'],
+        ['icon' => 'heroicon-o-question-mark-circle', 'label' => 'Feedback', 'route' => 'https://t.me/Ac12226'],
+        ['icon' => 'heroicon-o-information-circle', 'label' => 'About Us', 'route' => '/'],
     ];
 
     public array $menus_setting = [
