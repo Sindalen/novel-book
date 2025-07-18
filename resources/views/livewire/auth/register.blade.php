@@ -15,13 +15,13 @@
         <div class="flex flex-col gap-2">
             <label class="text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('Date of Birth') }}</label>
             <div class="grid grid-cols-3 gap-2">
-                <select wire:model.defer="dob_day" class="form-select">
+                <select wire:model.defer="dob_day" class="form-select w-full border rounded-lg block disabled:shadow-none dark:shadow-none text-base sm:text-sm py-2 h-10 leading-[1.375rem] ps-3 pe-3 bg-light-primary dark:bg-gray/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-xs border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5">
                     <option value="">{{ __('Day') }}</option>
                     @for ($i = 1; $i <= 31; $i++)
                     <option value="{{ $i }}">{{ $i }}</option> @endfor
                 </select>
 
-                <select wire:model.defer="dob_month" class="form-select">
+                <select wire:model.defer="dob_month" class="form-select w-full border rounded-lg block disabled:shadow-none dark:shadow-none text-base sm:text-sm py-2 h-10 leading-[1.375rem] ps-3 pe-3 bg-light-primary dark:bg-gray/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-xs border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5">
                     <option value="">{{ __('Month') }}</option>
                     @foreach ([
                             'January',
@@ -42,7 +42,7 @@
                 </select>
 
                    
-                <select wire:model.defer="dob_year" class="form-select">
+                <select wire:model.defer="dob_year" class="form-select w-full border rounded-lg block disabled:shadow-none dark:shadow-none text-base sm:text-sm py-2 h-10 leading-[1.375rem] ps-3 pe-3 bg-light-primary dark:bg-gray/10 dark:disabled:bg-white/[7%] text-zinc-700 disabled:text-zinc-500 placeholder-zinc-400 disabled:placeholder-zinc-400/70 dark:text-zinc-300 dark:disabled:text-zinc-400 dark:placeholder-zinc-400 dark:disabled:placeholder-zinc-500 shadow-xs border-zinc-200 border-b-zinc-300/80 disabled:border-b-zinc-200 dark:border-white/10 dark:disabled:border-white/5">
                     <option value="">{{ __('Year') }}</option>
                     @for ($i = now()->year; $i >= 1950; $i--) <option value="{{ $i }}">{{ $i }}</option> @endfor
                 </select>
@@ -51,8 +51,7 @@
 
         {{-- Gender --}}
         <div class="flex flex-col gap-2">
-            <label cla
-s                   s="text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('Gender') }}</label>
+            <label class="text-sm font-medium text-zinc-700 dark:text-zinc-300">{{ __('Gender') }}</label>
             <div class="flex gap-4">
                 @foreach (Gender::getGenders() as $id => $text)
                     <label class="w-full border rounded-lg block text-sm py-2 px-3 bg-white dark:bg-white/10 text-zinc-700 dark:text-zinc-300 shadow-xs border-zinc-200 dark:border-white/10">

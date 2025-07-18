@@ -11,7 +11,7 @@
 
         {{-- Click Tab --}}
         <li>
-            <a href="/" class="js-nav-link flex flex-col items-center group" data-tab="home">
+            <a href="/click" class="js-nav-link flex flex-col items-center group" data-tab="home">
                 <x-heroicon-s-calendar class="nav-icon w-6 h-6" />
                 <span class="nav-text text-xs">Click</span>
             </a>
