@@ -2,10 +2,8 @@
 
 namespace App\Livewire\Auth;
 
-use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
@@ -18,42 +16,53 @@ use Livewire\Component;
 class Login extends Component
 {
     #[Validate('required|string')]
-    public string $login = '';
+    public string $identifier = '';
 
     #[Validate('required|string')]
     public string $password = '';
 
     public bool $remember = false;
 
+    /**
+     * Handle an incoming authentication request.
+     */
     public function login(): void
     {
-        $this->validate();
+        // $this->validate();
 
         $this->ensureIsNotRateLimited();
 
-        $user = User::where('email', $this->login)
-            ->orWhere('phone_number', $this->login)
-            ->orWhere('username', $this->login)
+        $user = \App\Models\User::where('username', $this->identifier)
+            ->orWhere('email', $this->identifier)
+            ->orWhere('phone_number', $this->identifier)
             ->first();
 
-        if (! $user || ! Hash::check($this->password, $user->password)) {
+        if (
+            !$user || !Auth::attempt([
+                'email' => $user->email, // use email as default login field
+                'password' => $this->password
+            ], $this->remember)
+        ) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'login' => __('auth.failed'),
+                'identifier' => __('auth.failed'),
             ]);
         }
 
-        Auth::login($user, $this->remember);
         RateLimiter::clear($this->throttleKey());
         Session::regenerate();
 
-        $this->redirectIntended(route('home'), navigate: true);
+        $this->redirectIntended(default: route('home', absolute: false), navigate: true);
+        $this->dispatch('toastr:success', message: "Login successful!");
     }
 
+    /**
+     * Ensure the authentication request is not rate limited.
+     */
     protected function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        if (!RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
             return;
         }
 
@@ -62,15 +71,18 @@ class Login extends Component
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'login' => __('auth.throttle', [
+            'identifier' => __('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
         ]);
     }
 
+    /**
+     * Get the authentication rate limiting throttle key.
+     */
     protected function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->login) . '|' . request()->ip());
+        return Str::transliterate(Str::lower($this->identifier) . '|' . request()->ip());
     }
 }
