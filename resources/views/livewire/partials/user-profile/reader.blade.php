@@ -1,6 +1,6 @@
-<main class=" max-sm:pb-24 ">
+<main class=" pb-24 ">
     <div x-data="{ showSettings: false }" class="space-y-6 px-4">
-        <div class="flex max-w-5xl mx-auto px-2 py-2 my-8 justify-end relative">
+        <div class="flex max-w-5xl mx-auto px-2 py-2 my-4 justify-end relative">
             {{-- Header --}}
             <div class="flex items-center justify-end px-4 space-x-4">
                 <img src="{{ asset('image/icom_profile/write.png') }}" alt="" class="w-6 h-6 inline-block text-white dark:text-white">
@@ -21,7 +21,7 @@
                 <div class="absolute inset-0 flex justify-center">
                     <div class="relative w-full max-w-[60rem] mx-auto">
                         <div class="flex justify-end">
-                            <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full md:h-[17rem] h-[15rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
+                            <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full h-[17rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
                                 
                                 <!-- Close Button -->
                                 <button @click="showSettings = false" 
@@ -112,7 +112,7 @@
             </div>
 
             <!-- Floating Button -->
-            <div class="relative max-sm:bottom-[-5rem] sm:bottom-7 right-4 md:right-1 flex justify-end items-end">
+            <div class="relative bottom-[-3rem] right-4 md:right-1 flex justify-end items-end">
                 <button class="bg-gradient-to-r from-purple-500 to-blue-500 text-white p-3 md:p-4 rounded-full shadow-lg">
                     <x-heroicon-o-pencil class="md:w-6 md:h-6 w-5 h-5" />
                 </button>

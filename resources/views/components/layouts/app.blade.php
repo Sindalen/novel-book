@@ -50,10 +50,16 @@
     @livewireStyles
 </head>
 
-<body class="flex-col pb-20 min-h-[100vh-8rem] mx-auto items-center justify-center max-w-5xl bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
-    <div class="bg-background min-h-svh flex flex-col items-center">
-        <div class="flex w-full flex-col gap-2">
-            {{ $slot }}
+<body class="min-h-screen  antialiased bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
+    <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 pb-6">
+        <div class="flex w-full max-w-5xl mx-auto  flex-col gap-2">
+            <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
+
+                <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
+            </a>
+            <div class="flex flex-col gap-6">
+                {{ $slot }}
+            </div>
         </div>
     </div>
     @livewire('partials.footer')
