@@ -77,7 +77,7 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-center" @click="showSettings = true">
+        <div class="flex items-center justify-center" @click="showVerifiy = true">
             <flux:button type="submit" variant="primary" class="w-26 h-10 bg-black dark:bg-dark-dark_box text-white">
                 {{ __('Register') }}
             </flux:button>

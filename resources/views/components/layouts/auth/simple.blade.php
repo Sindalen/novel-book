@@ -1,5 +1,16 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', value => { document.documentElement.classList.toggle('dark', value); localStorage.setItem('darkMode', value); })">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
+      x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }"
+      x-init="
+        if (localStorage.getItem('darkMode') === null) {
+            localStorage.setItem('darkMode', 'false'); // default to light
+        }
+        document.documentElement.classList.toggle('dark', darkMode);
+        $watch('darkMode', value => {
+            document.documentElement.classList.toggle('dark', value);
+            localStorage.setItem('darkMode', value);
+        });
+      ">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,10 +48,10 @@
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', function () {
-                // Initialize dark mode from localStorage
-                const darkMode = localStorage.getItem('darkMode') === 'true';
+                const darkMode = localStorage.getItem('darkMode') === 'false';
                 document.documentElement.classList.toggle('dark', darkMode);
             });
+
             window.addEventListener('go-back', event => {
                 window.history.back();
             });

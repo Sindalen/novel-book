@@ -19,10 +19,10 @@
         </div>
     </div>
     <div x-show="showAccount" x-transition.opacity @click.away="showAccount = false" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-        <div class="flex flex-col gap-6 bg-primary dark:bg-dark-box py-6 px-4 sm:px-10 rounded-xl w-[34rem]">
+        <div class="flex flex-col gap-6 bg-light-box dark:bg-neutral-800 py-6 px-4 sm:px-10 rounded-xl w-[34rem]">
 
             <!-- Upload Image -->
-            <div class="flex flex-row items-start text-center my-4 gap-x-10">
+            <div class="flex flex-row items-start text-center my-4 gap-x-10 ">
                 <form action="" method="POST" enctype="multipart/form-data" class="flex flex-col items-center">
                     @csrf
                     <div class="relative group">

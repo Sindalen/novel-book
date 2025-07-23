@@ -3,7 +3,7 @@
         {{ __('Login') }}
     </h1>
 
-    <form wire:submit="login" class="flex flex-col gap-6">
+    <form wire:submit="login" class="flex flex-col gap-4">
         <!-- Email Address -->
         <flux:input wire:model="identifier" :label="__('Email address, username, or phone number')" type="text" required
             autofocus autocomplete="email" placeholder="email@example.com or username or 012345678" />
@@ -28,7 +28,7 @@
 
             @if (Route::has('password.request'))
                 <a href="{{ route('password.request') }}"
-                    class="inline-block text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+                    class="inline-block text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 hover:underline border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
                     {{ __('Forgot password?') }}
                 </a>
             @endif
@@ -45,8 +45,8 @@
     @if (Route::has('register'))
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
             {{ __("Don't have an account?") }}
-            <a href="{{ route('register') }}"
-                class="inline-block pl-1 text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
+            <a href=""
+                class="inline-block pl-1 text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 hover:underline border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
                 {{ __('Register') }}
             </a>
         </div>
