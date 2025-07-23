@@ -1,5 +1,5 @@
 <div x-data="{ showAccount: false }" class="flex flex-col gap-10">
-    <div class="flex flex-col gap-6 bg-[#D9D9D9] dark:bg-neutral-800 py-6 px-4 sm:px-10 rounded-xl dark:text-white">
+    <div x-show="!showAccount" x-transition class="flex flex-col gap-6 bg-[#D9D9D9] dark:bg-neutral-800 py-6 px-4 sm:px-10 rounded-xl dark:text-white">
         <x-auth-header class="dark:text-white" :title="__('Find Your Account')" :description="__('Please enter your email address or mobile number to search for your account.')" />
 
         <!-- Session Status -->
@@ -15,21 +15,21 @@
 
         <div class="space-x-4 justify-end flex rtl:space-x-reverse text-center text-sm text-white">
             <button class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Cancel</button>
-            <button @click="showAccount = true" class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Search</button>
+            <button @click="showAccount = true " class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Search</button>
         </div>
     </div>
-    <div x-show="showAccount" x-transition.opacity @click.away="showAccount = false" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-        <div class="flex flex-col gap-6 bg-light-box dark:bg-neutral-800 py-6 px-4 sm:px-10 rounded-xl w-[34rem]">
+    <div x-show="showAccount" x-transition.opacity @click.away="showAccount = false" class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="flex flex-col gap-6 bg-light-box dark:bg-neutral-800 py-6 px-4 sm:px-10 rounded-xl w-[34rem] mx-3">
 
             <!-- Upload Image -->
-            <div class="flex flex-row items-start text-center my-4 gap-x-10 ">
+            <div class="flex flex-row items-start text-center pt-1 gap-x-4 sm:gap-x-10 ">
                 <form action="" method="POST" enctype="multipart/form-data" class="flex flex-col items-center">
                     @csrf
                     <div class="relative group">
                         <img src="" alt="" class="rounded-full w-28 h-28 object-cover bg-black dark:bg-white group-hover:opacity-75 transition-opacity">
                         
-                        <div class="absolute inset-[3px] flex items-end justify-end opacity-70 group-hover:opacity-100 transition-opacity">
-                            <span class="bg-gray-500 bg-opacity-50 text-white p-1 rounded-full">
+                        <div class="absolute inset-[3px] flex items-end justify-end opacity-100 group-hover:opacity-100 transition-opacity">
+                            <span class="bg-gray-500 bg-opacity-70 text-white p-1 rounded-full">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -42,7 +42,7 @@
                 </form>
                 <div class="space-y-4 text-black dark:text-white">
                     <h2 class="text-start">
-                        <p class="font-semibold mt-2 text-xl md:text-2xl">Name User</p>
+                        <p class="font-semibold text-xl md:text-2xl">Name User</p>
                         <p class="text-base md:text-lg">@Username</p>
                     </h2>
                     <h2 class="text-start">
@@ -54,7 +54,10 @@
 
             <div class="space-x-4 justify-end flex rtl:space-x-reverse text-center text-sm text-white">
                 <button @click="showAccount = false" class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Cancel</button>
-                <button class="px-6 py-2 text-xs md:text-sm bg-blue-700 rounded-sm">Search</button>
+                
+                <a href="/verify-email">
+                    <button class="px-6 py-2 text-xs md:text-sm bg-blue-700 rounded-sm">Confirm</button>
+                </a>
             </div>
         </div>
     </div>

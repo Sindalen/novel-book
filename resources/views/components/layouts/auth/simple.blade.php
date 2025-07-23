@@ -38,14 +38,28 @@
                             },
                             light: {
                                 primary: '#FFFFFF',
-                                box: '#CFCFCF',
+                                box: '#D9D9D9',
                                 light_box: '#E2E5E9'
                             }
+                        },
+                        screens: {
+                            sm375: '375px',
+                            sm425: '425px',
+                            sm573: '573px',
+                            sm500: '500px',
+                            sm767: '767px',
+                            sm879: '879px',
+                            lgm: '1025px',
+                            lgmd: '1100px',
+                            lg: '1200px',
+                            lglg: '1300px',
+                            lgl: '2000px',
                         }
                     }
                 }
             }
         </script>
+
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const darkMode = localStorage.getItem('darkMode') === 'false';
@@ -60,7 +74,7 @@
         @livewireStyles
     </head>
     <body class="min-h-screen antialiased bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
-        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-3 md:p-10">
             <div class="flex w-full max-w-xl flex-col gap-2">
                 <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
 

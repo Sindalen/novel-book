@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col gap-4">
+<div class="min-h-screen flex flex-col gap-4 max-sm:mx-3">
     <!-- Header -->
     @livewire('partials.navbar')
 

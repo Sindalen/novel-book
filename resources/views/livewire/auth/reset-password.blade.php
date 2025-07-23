@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-6 bg-light-box dark:bg-dark-box py-8 px-4 sm:px-8 rounded-xl mx-2">
     <x-auth-header :title="__('Change password')" :description="__('Your password must be at least 6 characters long and contain numbers, letters, and special characters (!$@%).')" />
 
     <!-- Session Status -->
@@ -37,8 +37,8 @@
         />
 
         <div class="space-x-4 justify-end flex rtl:space-x-reverse text-center text-sm text-white">
-            <button class="px-6 py-2 text-xs md:text-sm dark:text-black bg-black dark:bg-white rounded-sm">Cancel</button>
-            <button class="px-6 py-2 text-xs md:text-sm dark:text-black bg-black dark:bg-white rounded-sm">Confirm</button>
+            <button class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Cancel</button>
+            <button class="px-6 py-2 text-xs md:text-sm bg-black dark:bg-dark-dark_box rounded-sm">Confirm</button>
         </div>
     </form>
 </div>

@@ -35,12 +35,12 @@
     }
 }
 
-.bg-color{
-    background-color: #0075ff;
+.bg-blue{
+    background-color: #0030FF;
 }
 
-.text-color{
-    color: #0075ff;
+.text-blue{
+    color: #0030FF;
 }
 
 .bg-color:hover {

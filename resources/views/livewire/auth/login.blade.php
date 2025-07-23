@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-6 bg-[#D9D9D9] dark:bg-neutral-800 py-6 px-4 sm:px-8 rounded-xl">
+<div class="flex flex-col gap-6 bg-[#D9D9D9] dark:bg-neutral-800 py-6 px-4 sm:px-8 rounded-xl mx-2">
     <h1 class="text-2xl font-bold text-center">
         {{ __('Login') }}
     </h1>
@@ -45,7 +45,7 @@
     @if (Route::has('register'))
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
             {{ __("Don't have an account?") }}
-            <a href=""
+            <a href="{{ route('register') }}"
                 class="inline-block pl-1 text-blue-600 hover:text-blue-800 dark:hover:text-blue-400 hover:underline border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal">
                 {{ __('Register') }}
             </a>

@@ -23,13 +23,15 @@
                         dark: {
                             primary: '#1C1C1D',
                             box: '#252728',
-                            dark_box: '#3B3D3E'
+                            dark_box: '#3B3D3E',
+                            dark_text: '#9C9FA3'
                         },
                         light: {
                             primary: '#FFFFFF',
                             box: '#CFCFCF',
                             light_box: '#E2E5E9'
-                        }
+                        },
+                        blue: '#0030FF'
                     }
                 }
             }
