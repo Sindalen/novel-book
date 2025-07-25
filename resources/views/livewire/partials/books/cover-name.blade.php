@@ -18,7 +18,7 @@
                                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white truncate" title="{{ $book['title'] }}">{{ $book['title'] }}</h3>
                                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 truncate" title="{{ $book['author'] }}">{{ $book['author'] }}</p>
                                 <div class="mt-1">
-                                    <span class="inline-block text-xs px-4 py-1 rounded-full bg-blue-600 text-white">{{ $book['tag'] }}</span>
+                                    <span class="inline-block text-xs px-4 py-1 rounded-full bg-blue text-white">{{ $book['tag'] }}</span>
                                 </div>
                             </div>
                         </div>
