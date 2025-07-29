@@ -3,37 +3,65 @@
 namespace App\Livewire\Auth;
 
 use App\Livewire\Actions\Logout;
-use Illuminate\Support\Facades\Auth;
+use App\Mail\SendVerificationCodeMail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Illuminate\Http\Request;
+use App\Models\User;
 
 #[Layout('components.layouts.auth')]
 class VerifyEmail extends Component
 {
-    /**
-     * Send an email verification notification to the user.
-     */
-    public function sendVerification(): void
+    public $user;
+    public $userId;
+    public $code = [];
+
+    public function mount(Request $request)
     {
-        if (Auth::user()->hasVerifiedEmail()) {
-            $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
-
-            return;
-        }
-
-        Auth::user()->sendEmailVerificationNotification();
-
-        Session::flash('status', 'verification-link-sent');
+        $this->userId = $request->route('id');
+        $this->user = User::findOrFail($this->userId);
     }
 
-    /**
-     * Log the current user out of the application.
-     */
+    public function sendVerification(): void
+    {
+        $this->user = User::findOrFail($this->userId);
+
+        // Generate a 6-digit verification code
+        $verificationCode = rand(100000, 999999);
+
+        // Save it in session or DB (for demo: session)
+        session(['verification_code' => $verificationCode]);
+
+        // Send code to email
+        Mail::to($this->user->email)->send(new SendVerificationCodeMail($verificationCode));
+
+        session()->flash('message', 'Verification code sent to your email.');
+    }
+    public function verifyCode()
+    {
+        $enteredCode = implode('', $this->code);
+        $correctCode = session('verification_code');
+
+        if ($enteredCode == $correctCode) {
+            session()->forget('verification_code');
+            session()->flash('message', 'Verification successful!');
+            // Optionally redirect or mark user as verified
+        } else {
+            session()->flash('message', 'Incorrect verification code.');
+        }
+    }
+
+
     public function logout(Logout $logout): void
     {
         $logout();
-
         $this->redirect('/', navigate: true);
+    }
+
+    public function render()
+    {
+        return view('livewire.auth.verify-email');
     }
 }

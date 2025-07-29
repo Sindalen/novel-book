@@ -17,11 +17,11 @@ Route::middleware('guest')->group(function () {
 
 Route::get('forgot-password', ForgotPassword::class)->name('password.request');
 
-Route::get('verify-email', VerifyEmail::class)
-        ->name('verification.notice');
+Route::get('verify-email/{id}', VerifyEmail::class)
+    ->name('verification.notice');
 
 Route::middleware('auth')->group(function () {
-    
+
 
     Route::get('verify-email/{id}/{hash}', VerifyEmailController::class)
         ->middleware(['signed', 'throttle:6,1'])

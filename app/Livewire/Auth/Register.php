@@ -74,11 +74,9 @@ class Register extends Component
         ]);
 
 
-        event(new Registered($user));
-        Auth::login($user);
-        $this->dispatch('toastr:success', message: 'Registration successful! Welcome!');
-
-
-        $this->redirect(route('home'), navigate: true);
+        // event(new Registered($user));
+        // Auth::login($user);
+        // $this->dispatch('toastr:success', message: 'Registration successful! Welcome!');
+        $this->redirect(route('verification.notice', ['id' => $user->id]), navigate: true);
     }
 }
