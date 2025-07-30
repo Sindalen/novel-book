@@ -4,11 +4,13 @@ namespace App\Livewire\Auth;
 
 use App\Models\User;
 use App\Enums\UserRole;
-use Illuminate\Auth\Events\Registered;
+use Livewire\Component;
+use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Livewire\Attributes\Layout;
-use Livewire\Component;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\SendVerificationCodeMail;
+use Illuminate\Auth\Events\Registered;
 
 #[Layout('components.layouts.auth')]
 class Register extends Component
@@ -77,6 +79,13 @@ class Register extends Component
         // event(new Registered($user));
         // Auth::login($user);
         // $this->dispatch('toastr:success', message: 'Registration successful! Welcome!');
+        if ($user->email) {
+            $verificationCode = rand(100000, 999999);
+            session(['verification_code' => $verificationCode]);
+
+            Mail::to($user->email)->send(new SendVerificationCodeMail($verificationCode));
+        }
+
         $this->redirect(route('verification.notice', ['id' => $user->id]), navigate: true);
     }
 }

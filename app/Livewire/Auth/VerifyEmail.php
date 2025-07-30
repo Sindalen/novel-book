@@ -5,7 +5,8 @@ namespace App\Livewire\Auth;
 use App\Livewire\Actions\Logout;
 use App\Mail\SendVerificationCodeMail;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Session;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Illuminate\Http\Request;
@@ -41,13 +42,17 @@ class VerifyEmail extends Component
     }
     public function verifyCode()
     {
+
         $enteredCode = implode('', $this->code);
         $correctCode = session('verification_code');
 
         if ($enteredCode == $correctCode) {
             session()->forget('verification_code');
             session()->flash('message', 'Verification successful!');
-            // Optionally redirect or mark user as verified
+            event(new Registered($this->user));
+            Auth::login($this->user);
+            $this->dispatch('toastr:success', message: 'Registration successful! Welcome!');
+            $this->redirect(route('home'));
         } else {
             session()->flash('message', 'Incorrect verification code.');
         }
