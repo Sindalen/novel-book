@@ -9,6 +9,7 @@
             <div class="relative ">
                 <div class=" overflow-x-auto pb-4 max-sm:gap-y-8 scrollbar-hide flex sm:space-x-6 max-sm:grid max-sm:grid-cols-3 max-sm:gap-3 max-sm:pt-3 max-sm:pb-3" style="-ms-overflow-style: none; scrollbar-width: none;">
                     @foreach ($books as $book)
+                    <a href="{{ route('book-details') }}">
                         <div class="flex-shrink-0 w-32 sm:w-40 lg:w-44 space-y-3 max-sm:w-full">
                             <div class="w-full aspect-[3/4] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
                                 <img src="{{ asset('image/book/book1.avif') }}" alt="BookCover" class="w-full h-full object-cover"/>
@@ -22,6 +23,7 @@
                                 </div>
                             </div>
                         </div>
+                    </a>
                     @endforeach
                 </div>
             </div>
@@ -363,5 +365,4 @@
         </div>
     </div>
 
-      
 </section>
