@@ -9,6 +9,7 @@
             <div class="relative ">
                 <div class=" overflow-x-auto pb-4 max-sm:gap-y-8 scrollbar-hide flex sm:space-x-6 max-sm:grid max-sm:grid-cols-3 max-sm:gap-3 max-sm:pt-3 max-sm:pb-3" style="-ms-overflow-style: none; scrollbar-width: none;">
                     @foreach ($books as $book)
+                    <a href="{{ route('book-details') }}">
                         <div class="flex-shrink-0 w-32 sm:w-40 lg:w-44 space-y-3 max-sm:w-full">
                             <div class="w-full aspect-[3/4] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
                                 <img src="{{ asset('image/book/book1.avif') }}" alt="BookCover" class="w-full h-full object-cover"/>
@@ -18,10 +19,11 @@
                                 <h3 class="text-sm sm:text-base font-semibold text-gray-900 dark:text-white truncate" title="{{ $book['title'] }}">{{ $book['title'] }}</h3>
                                 <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 truncate" title="{{ $book['author'] }}">{{ $book['author'] }}</p>
                                 <div class="mt-1">
-                                    <span class="inline-block text-xs px-4 py-1 rounded-full bg-blue-600 text-white">{{ $book['tag'] }}</span>
+                                    <span class="inline-block text-xs px-4 py-1 rounded-full bg-blue text-white">{{ $book['tag'] }}</span>
                                 </div>
                             </div>
                         </div>
+                    </a>
                     @endforeach
                 </div>
             </div>
@@ -362,4 +364,5 @@
             </div>
         </div>
     </div>
+
 </section>

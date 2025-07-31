@@ -32,6 +32,19 @@
                             light_box: '#E2E5E9'
                         },
                         blue: '#0030FF'
+                    },
+                    screens: {
+                        sm375: '375px',
+                        sm425: '425px',
+                        sm573: '573px',
+                        sm500: '500px',
+                        sm767: '767px',
+                        sm879: '879px',
+                        lgm: '1025px',
+                        lgmd: '1100px',
+                        lg: '1200px',
+                        lglg: '1300px',
+                        lgl: '2000px',
                     }
                 }
             }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Home;
+use App\Livewire\Partials\Books\BookDetails;
 use App\Livewire\Partials\Setting\ChangeLanguage;
 use App\Livewire\Partials\Setting\ReaderSetting;
 use App\Livewire\Partials\Setting\SettingPrivacy;
@@ -24,6 +25,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/profile', Profile::class)->name('settings.profile');
     Route::get('settings/password', Password::class)->name('settings.password');
     Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
+});
+
+Route::group([], function(){
+    Route::get('/book_details', BookDetails::class)->name('book-details');
 });
 
 Route::group([], function () {
