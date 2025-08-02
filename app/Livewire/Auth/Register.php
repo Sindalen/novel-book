@@ -72,8 +72,9 @@ class Register extends Component
             'password' => Hash::make($this->password),
             'gender' => $this->gender,
             'date_of_birth' => $dateString,
-            'user_role' => UserRole::READER['id'],
+            // 'user_role' => UserRole::READER['id'],
         ]);
+        $user->assignRole('reader');
 
 
         // event(new Registered($user));

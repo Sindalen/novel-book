@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->tinyInteger('user_role')->comment('1:Admin, 2: Reader, 3: Author');
+            // $table->tinyInteger('user_role')->comment('1:Admin, 2: Reader, 3: Author');
             $table->string('user_profile')->nullable();
             $table->string('user_cover', 255)->nullable();
             $table->string('full_name', 255)->nullable();
