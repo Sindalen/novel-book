@@ -1,10 +1,10 @@
 <div class="space-y-5">
         @if ($type === 'setting')
-            <div class="space-y-1">
+            <div class="sm:space-y-1">
                 @foreach ($menus as $menu)
                     <a href="{{ $menu['route'] }}" class="block"> <!-- Added anchor tag -->
                         <div class="flex items-center justify-between p-2 font-semibold rounded-lg transition-colors duration-200">
-                            <div class="flex items-center gap-2 text-sm text-black dark:text-white">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-black dark:text-white">
                                 <x-dynamic-component :component="$menu['icon']" class="w-5 h-5" />
                                 <span>{{ $menu['label'] }}</span>
                             </div>
@@ -12,8 +12,8 @@
                             @if ($menu['label'] === 'Dark Mode')
                                 <label class="inline-flex items-center cursor-pointer" @click.stop>
                                     <input type="checkbox" class="sr-only" x-model="darkMode">
-                                    <div class="w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-black relative">
-                                        <div class="w-5 h-5 bg-white rounded-full shadow absolute top-0 left-0 transition-transform duration-300"
+                                    <div class=" sm:w-10 sm:h-5 w-8 h-4 bg-gray-300 rounded-full peer peer-checked:bg-black relative">
+                                        <div class="sm:w-5 sm:h-5 w-4 h-4 bg-white rounded-full shadow absolute top-0 left-0 transition-transform duration-300"
                                             :class="{'translate-x-full': darkMode}"></div>
                                     </div>
                                 </label>

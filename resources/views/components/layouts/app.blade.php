@@ -38,7 +38,7 @@
                         sm425: '425px',
                         sm573: '573px',
                         sm500: '500px',
-                        sm767: '767px',
+                        sm769: '769px',
                         sm879: '879px',
                         lgm: '1025px',
                         lgmd: '1100px',
@@ -65,8 +65,8 @@
     @livewireStyles
 </head>
 
-<body class="min-h-screen  antialiased bg-white text-black dark:bg-[#1c1c1d] dark:text-white">
-    <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 pb-6">
+<body class=" antialiased bg-white text-black dark:bg-[#1c1c1d] dark:text-white pb-20">
+    <div class="bg-background flex flex-col items-center justify-center gap-6 pb-6">
         <div class="flex w-full max-w-5xl mx-auto  flex-col gap-2">
             <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
 

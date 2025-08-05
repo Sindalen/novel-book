@@ -1,4 +1,4 @@
-<main class=" pb-24 ">
+<main class=" pb-4 ">
     <div x-data="{ showSettings: false }" class="space-y-6 px-4">
         <div class="flex max-w-5xl mx-auto px-2 py-2 my-4 justify-end relative">
             {{-- Header --}}
@@ -21,12 +21,12 @@
                 <div class="absolute inset-0 flex justify-center">
                     <div class="relative w-full max-w-[60rem] mx-auto">
                         <div class="flex justify-end">
-                            <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full h-[17rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
+                            <div class="bg-white dark:bg-dark-box relative max-w-[17rem] w-full h-[15rem] sm:h-[17rem] mt-[72px] md:mt-[6rem] p-4 md:px-4 max-md:mr-4 border-[1.5px] border-gray-200 rounded-2xl" @click.stop>
                                 
                                 <!-- Close Button -->
                                 <button @click="showSettings = false" 
                                         class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 transition-colors">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="sm:w-8 sm:h-8 w-6 h-6">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                     </svg>
                                 </button>
@@ -34,7 +34,7 @@
                                 <!-- Settings Content -->
                                 <div class="w-full">
                                     <div class="flex justify-between items-center mb-3 ">
-                                        <h2 class="text-xl ms:text-2xl font-bold text-gray-800 dark:text-white">Settings</h2>
+                                        <h2 class="text-base ms:text-xl font-bold text-gray-800 dark:text-white">Settings</h2>
                                     </div>
                                     
                                     <div class="space-y-3">

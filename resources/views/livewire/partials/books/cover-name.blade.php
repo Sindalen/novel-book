@@ -37,17 +37,17 @@
                 @livewire('partials.books.header-book', [ 'icon' => 'heroicon-s-fire', 'title' => 'Trending Now' ], key('header-name'))
             </h2>
             <div class="flex flex-col pb-4">
-                <div class="flex space-x-3 text-[12px]">
+                <div class="flex space-x-3 overflow-x-auto ">
                     @foreach($genres as $genre)
                         <button
                             wire:click="selectGenre('{{ $genre }}')"
-                            class="px-3 py-1 rounded-full text-[12px] sm:text-[14px] transition
+                            class="px-3 py-1 rounded-full text-[12px] sm:text-[14px] 
                                 {{ $selectedGenre === $genre ? 'bg-black text-white' : 'bg-white text-black border border-gray-300' }}">
                             {{ $genre }}
                         </button>
                     @endforeach
                 </div>
-                <div class="text-[12px] pt-2">
+                <div class="text-[12px] pt-2 ">
                     <button class=" text-gray-700 dark:text-white px-5 py-1 flex flex-row rounded-xl text-center justify-center">
                         <span class="flex items-center gap-1">
                             Sort by
@@ -120,7 +120,7 @@
                     <!-- Tags -->
                     <div class="flex gap-2 flex-wrap pt-2">
                         @foreach(['Romance', 'Comedy', 'Fantasy', 'Action'] as $tag)
-                            <span class="bg-gray-300 px-2 py-0.5 rounded-lg text-[10px] text-gray-500">{{ $tag }}</span>
+                            <span class="bg-gray-300 px-2  py-0.5 rounded-lg text-[10px] text-gray-500">{{ $tag }}</span>
                         @endforeach
                     </div>
 
@@ -204,7 +204,7 @@
                 @endforeach
             </div>
 
-            <div class="space-y-6">
+            <div class="space-y-6 overflow-x-auto">
                 @foreach($novels as $novel)
                     <div class="flex items-center gap-4">
                         <!-- Rank Medal -->
@@ -227,7 +227,7 @@
                         <!-- Book Card -->
                         <div class="flex gap-4">
                             <!-- Cover -->
-                            <div class="flex-shrink-0 max-sm:mx-6 sm:w-32 lg:w-38 h-40 space-y-3 sm:aspect-[3/4] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow relative text-white flex items-center justify-center text-3xl font-bold">
+                            <div class="flex-shrink-0 max-sm:mx-6 w-28 sm:w-32 lg:w-38 h-40 space-y-3 sm:aspect-[3/4] rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow relative text-white flex items-center justify-center text-3xl font-bold">
                                 <img src="{{ asset('image/book/book1.avif') }}" alt="BookCover" class="sm:w-full sm:h-full object-cover"/>
                             </div>
 
@@ -317,7 +317,7 @@
                 @livewire('partials.books.header-book', [ 'icon' => 'heroicon-s-fire', 'title' => 'New Arrivals' ], key('header-name'))
             </h2>
             <div class="flex flex-col pb-4">
-                <div class="flex space-x-3 text-[12px]">
+                <div class="flex space-x-3 text-[12px] overflow-x-auto">
                     @foreach($genres as $genre)
                         <button
                             wire:click="selectGenre('{{ $genre }}')"

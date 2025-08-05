@@ -1,4 +1,4 @@
-<header class="py-4 md:py-8 px-10">
+<header class="py-4 md:py-8">
     <div class="relative w-full h-48 md:h-[14rem] bg-light-box dark:bg-dark-box text-white">
         <div class="flex items-center justify-end px-4 space-x-4">
             <a href="/" class="absolute top-4 left-4">
