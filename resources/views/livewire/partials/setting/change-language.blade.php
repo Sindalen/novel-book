@@ -4,12 +4,12 @@
         <div class="bg-white dark:bg-dark-dark_box rounded-full flex overflow-hidden shadow mb-6">
             <button wire:click="setTab('story')"
                     class="px-6 py-2 font-semibold text-sm focus:outline-none 
-                        {{ $activeTab === 'story' ? 'text-white border-b-2 border-red-500' : 'text-gray-400' }}">
+                        {{ $activeTab === 'story' ? 'text-gray-400 border-b-2 border-red-500' : 'text-gray-400' }}">
                 Story Language
             </button>
             <button wire:click="setTab('system')"
                     class="px-6 py-2 font-semibold text-sm focus:outline-none 
-                        {{ $activeTab === 'system' ? 'text-white border-b-2 border-red-500' : 'text-gray-400' }}">
+                        {{ $activeTab === 'system' ? 'text-gray-400 border-b-2 border-red-500' : 'text-gray-400' }}">
                 System Language
             </button>
         </div>
